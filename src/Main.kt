@@ -1,44 +1,17 @@
 fun main(args: Array<String>) {
-    val clickListener = ClickListener()
+    val user1 = User("Name 1")
+    val user2 = User("Name 2")
+    val user3 = User("Name 3")
+    val user4 = User("Name 4")
+    val user5 = User("Name 5")
+    val user6 = User("Alex")
+    val user7 = User("Alex")
 
-    val loginButton = Button("Login", 1232, clickListener)
-    val signUpButton = Button("Sign Up", 23423,) // Missing third argument in image
+    val names = mutableSetOf<String>("Name 1", "Name 2", "Name 3", "Name 1")
+
+    names.add("Name 4")
+
+    names.forEach { println(it) }
 }
 
-class Button(val text: String, val id: Int, onClickListener: OnClickListener)
-
-class ClickListener() : OnClickListener {
-    override fun onClick() {
-
-    }fun main() {
-
-    }
-
-    class App : A by FirstDelegate(), B by SecondDelegate() {
-        override fun print() {
-
-        }
-
-        override fun print2() {
-
-        }
-    }
-
-    interface A {
-        fun print()
-    }
-
-    interface B {
-        fun print2()
-    }
-
-    open class FirstDelegate : A {
-        override fun print() {
-
-        }
-    }
-}
-
-interface OnClickListener {
-    fun onClick()
-}
+class User(val name: String)
