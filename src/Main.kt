@@ -10,6 +10,32 @@ class Button(val text: String, val id: Int, onClickListener: OnClickListener)
 class ClickListener() : OnClickListener {
     override fun onClick() {
 
+    }fun main() {
+
+    }
+
+    class App : A by FirstDelegate(), B by SecondDelegate() {
+        override fun print() {
+
+        }
+
+        override fun print2() {
+
+        }
+    }
+
+    interface A {
+        fun print()
+    }
+
+    interface B {
+        fun print2()
+    }
+
+    open class FirstDelegate : A {
+        override fun print() {
+
+        }
     }
 }
 
