@@ -1,30 +1,25 @@
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-
-fun main() {
+fun main(args: Array<String>) {
 
 }
 
-class User {
-    var firstName by FormatDelegate()
-    var lastName by FormatDelegate()
+interface Engine {
+    fun startEngine()
 }
 
-class FormatDelegate : ReadWriteProperty<Any?, String> {
-    private var formattedString: String = ""
-
-    override fun getValue(
-        thisRef: Any?,
-        property: KProperty<*>
-    ): String {
-        return formattedString
+class Car(val name: String, val color: String) : Engine {
+    override fun startEngine() {
+        println("The car is starting the engine.")
     }
+}
 
-    override fun setValue(
-        thisRef: Any?,
-        property: KProperty<*>,
-        value: String
-    ) {
-        formattedString = value.lowercase()
+class Truck(val name: String, val color: String) : Engine {
+    override fun startEngine() {
+        println("The truck is starting the engine.")
+    }
+}
+
+class Plane(val name: String, val color: String) : Engine {
+    override fun startEngine() {
+        println("The plane is starting the engine.")
     }
 }
