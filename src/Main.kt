@@ -7,11 +7,9 @@ fun main(args: Array<String>) {
     val user6 = User("Alex")
     val user7 = User("Alex")
 
-    val names = mutableSetOf<String>("Name 1", "Name 2", "Name 3", "Name 1")
+    val names = mutableSetOf<User>(user1, user2, user3, user4, user5, user6, user7)
 
-    names.add("Name 4")
-
-    names.forEach { println(it) }
+    names.forEach { println(it.name) }
 }
 
 class User(val name: String)
