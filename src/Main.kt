@@ -1,15 +1,21 @@
-fun main(args: Array<String>) {
-    val user1 = User("Name 1")
-    val user2 = User("Name 2")
-    val user3 = User("Name 3")
-    val user4 = User("Name 4")
-    val user5 = User("Name 5")
-    val user6 = User("Alex")
-    val user7 = User("Alex")
+data class User(
+    val firstName: String,
+    val lastName: String,
+    val age: Int
+)
 
-    val names = mutableSetOf<User>(user1, user2, user3, user4, user5, user6, user7)
+fun main() {
+    val user: User? = null
 
-    names.forEach { println(it.name) }
+    user?.run {
+        println(firstName)
+        println(lastName)
+        println(age)
+    }
+
+    with(user) {
+        println(firstName)
+        println(lastName)
+        println(age)
+    }
 }
-
-class User(val name: String)
